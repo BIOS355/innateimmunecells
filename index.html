@@ -134,7 +134,7 @@
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Cells of the Innate Immune System</h2>
         <p class="mt-2 text-slate-300 text-sm sm:text-base max-w-3xl">
-          Explore the four defining characteristics of innate immunity, the historical debate between cellular and humoral immunity, and how innate immune cells—mostly coming from the myeloid lineage—develop from multipotent hematopoietic stem cells.
+          Explore the four defining characteristics of innate immunity and how innate immune cells—mostly coming from the myeloid lineage—develop from multipotent hematopoietic stem cells.
         </p>
       </div>
 
@@ -244,79 +244,7 @@
           </div>
         </div>
       </div>
-
-      <!-- Section B: Historical Perspectives -->
-      <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">Historical Perspectives: Cellular vs. Humoral Immunity</h3>
-            <p class="text-sm text-slate-500">Compare the two foundational viewpoints in immunology (Source: Kaufmann, 2008).</p>
-          </div>
-          <div class="inline-flex rounded-xl bg-slate-200/70 p-1 self-start">
-            <button onclick="highlightHistory('both')" id="hist-btn-both" class="hist-toggle px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">Side-by-Side</button>
-            <button onclick="highlightHistory('cellular')" id="hist-btn-cellular" class="hist-toggle px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Cellular</button>
-            <button onclick="highlightHistory('humoral')" id="hist-btn-humoral" class="hist-toggle px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Humoral</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Metchnikoff -->
-          <div id="hist-card-cellular" class="bg-white rounded-2xl border-2 border-teal-200 p-6 shadow-sm transition-all">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <span class="inline-block px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-wide">Cellular Immunity</span>
-                <h4 class="text-xl font-extrabold text-slate-900 mt-2">Elie Metchnikoff</h4>
-                <p class="text-xs font-semibold text-slate-500">1845 – 1916</p>
-              </div>
-              <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path d="M12 3a9 9 0 1 0 9 9c0-1.5-.8-2.5-2-2.5s-2 1-3 1-2-1-2-2.5S15 5 12 3z"/>
-                  <circle cx="9.5" cy="13.5" r="1.5" fill="currentColor"/>
-                </svg>
-              </div>
-            </div>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2 shrink-0"></span>
-                <span><strong>First to describe phagocytosis</strong> by immune cells.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2 shrink-0"></span>
-                <span>Convinced of the <strong>central role of phagocytic cells (macrophages)</strong> in immunology.</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Ehrlich -->
-          <div id="hist-card-humoral" class="bg-white rounded-2xl border-2 border-indigo-200 p-6 shadow-sm transition-all">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <span class="inline-block px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wide">Humoral Immunity</span>
-                <h4 class="text-xl font-extrabold text-slate-900 mt-2">Paul Ehrlich</h4>
-                <p class="text-xs font-semibold text-slate-500">1854 – 1915</p>
-              </div>
-              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path d="M12 20v-7m0 0L6 6m6 7l6-7"/>
-                  <path d="M8 9L5 6m11 3l3-3"/>
-                </svg>
-              </div>
-            </div>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
-                <span>Certain of the <strong>central roles of antibodies</strong> in immunity.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-2 shrink-0"></span>
-                <span>Focused his work mostly on the <strong>complement system and antibodies</strong>.</span>
-              </li>
-            </ul>
-            <p class="mt-4 text-xs text-slate-400 italic">Source: Kaufmann, 2008</p>
-          </div>
-        </div>
-      </div>
-
+      
       <!-- Section C: Interactive Hematopoietic Lineage Explorer -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -482,7 +410,7 @@
       </div>
 
       <!-- Top Lab Row: Abundance Bar Chart + Granulocyte Staining Tester -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 gap-6">
         <!-- Circulating WBC Abundance Chart -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
           <div>
@@ -535,48 +463,7 @@
             <strong>Tissue-Resident Note:</strong> Tissue macrophages are tissue-resident phagocytic cells, and mast cells develop in bone marrow but migrate as immature cells into tissues (mostly found in tissues rather than blood).
           </div>
         </div>
-
-        <!-- Interactive Granulocyte Staining Tester -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-          <div>
-            <h3 class="text-lg font-bold text-slate-900">Interactive Granulocyte Staining Lab</h3>
-            <p class="text-xs text-slate-500">Granulocytes are named based on the dye used to stain them. Select a dye pH below:</p>
-          </div>
-          <!-- Dye Buttons -->
-          <div class="grid grid-cols-3 gap-2.5">
-            <button onclick="selectStain('neutral')" id="stain-btn-neutral"
-              class="stain-btn p-3 rounded-xl border-2 border-teal-500 bg-teal-50 text-teal-900 text-xs font-bold transition text-center">
-              Neutral pH Dye
-            </button>
-            <button onclick="selectStain('basic')" id="stain-btn-basic"
-              class="stain-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-purple-400 text-xs font-bold transition text-center">
-              Basic pH Dye
-            </button>
-            <button onclick="selectStain('acidic')" id="stain-btn-acidic"
-              class="stain-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-rose-400 text-xs font-bold transition text-center">
-              Acidic pH (Eosin)
-            </button>
-          </div>
-
-          <!-- Staining Result Display -->
-          <div id="stain-result" class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-4">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Shared Granulocyte Traits -->
-          <div class="pt-2 border-t border-slate-100">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Shared Granulocyte Traits</div>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Originate in bone marrow</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Myeloid lineage</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Short-lived (few days)</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">High number of cytoplasmic granules</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Present in bloodstream</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
+        
       <!-- Filterable Cell Cards Grid + Detail Drawer -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -792,7 +679,7 @@
   <!-- Subtle Footer -->
   <footer class="border-t border-slate-200 bg-white mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-xs text-slate-500 font-medium">
-      Built for GitHub Pages • Self-contained single-file study tool
+      &copy; William Santus, University of Illinois Chicago
     </div>
   </footer>
 
@@ -2046,13 +1933,12 @@
     // INITIALIZATION
     // -------------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
-      selectStain('neutral');
-      selectCell('macrophage');
-      setPhagoStep(0);
-      setNetState(0);
-      loadMatchRound(0);
-      renderQuizQuestion();
-    });
+  selectCell('macrophage');
+  setPhagoStep(0);
+  setNetState(0);
+  loadMatchRound(0);
+  renderQuizQuestion();
+});
   </script>
 </body>
 </html>
