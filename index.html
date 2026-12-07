@@ -106,13 +106,12 @@
         </p>
       </div>
 
-      <!-- Section A: 4 Main Characteristics -->
+      <!-- Section A: Main Characteristics vs Adaptive Immunity -->
       <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">4 Main Characteristics of the Innate Immune System</h3>
-            <p class="text-sm text-slate-500">Click any card to compare how the innate and adaptive immune systems handle each feature.</p>
-          </div>
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">Main Characteristics of the Innate Immune System vs Adaptive Immune System</h3>
+          <p class="text-sm text-slate-500">Click any card to compare how the innate and adaptive immune systems handle each feature.</p>
+        </div>
           <button onclick="toggleAllCharacteristicCards()" id="contrast-toggle-btn" aria-expanded="false"
             class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">
             <span>Reveal All Comparisons</span>
@@ -709,12 +708,14 @@
     }
 
     // -------------------------------------------------------------------------
-    // MODULE 1: CHARACTERISTICS & HISTORY
+    // MODULE 1: CHARACTERISTICS
     // -------------------------------------------------------------------------
-    function setCharacteristicCardState(card, expand) {
+    function toggleCharacteristicCard(card) {
       const panel = card.querySelector('.char-comparison');
       const hint = card.querySelector('.card-hint');
-      if (expand) {
+      const isHidden = panel.classList.contains('hidden');
+
+      if (isHidden) {
         panel.classList.remove('hidden');
         card.setAttribute('aria-expanded', 'true');
         if (hint) hint.textContent = 'Hide';
@@ -724,60 +725,6 @@
         if (hint) hint.textContent = 'Click to compare';
       }
     }
-
-    function syncAllCharacteristicsButton() {
-      const cards = Array.from(document.querySelectorAll('.char-card'));
-      const btn = document.getElementById('contrast-toggle-btn');
-      if (!btn || cards.length === 0) return;
-
-      const allExpanded = cards.every(c => !c.querySelector('.char-comparison').classList.contains('hidden'));
-      btn.setAttribute('aria-expanded', String(allExpanded));
-      if (allExpanded) {
-        btn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
-        btn.classList.add('bg-sky-600', 'hover:bg-sky-700');
-        btn.innerHTML = '<span>Hide All Comparisons</span>';
-      } else {
-        btn.classList.add('bg-slate-900', 'hover:bg-slate-800');
-        btn.classList.remove('bg-sky-600', 'hover:bg-sky-700');
-        btn.innerHTML = '<span>Reveal All Comparisons</span>';
-      }
-    }
-
-    function toggleCharacteristicCard(card) {
-      const isHidden = card.querySelector('.char-comparison').classList.contains('hidden');
-      setCharacteristicCardState(card, isHidden);
-      syncAllCharacteristicsButton();
-    }
-
-    function toggleAllCharacteristicCards() {
-      const cards = Array.from(document.querySelectorAll('.char-card'));
-      const shouldExpand = !cards.every(c => !c.querySelector('.char-comparison').classList.contains('hidden'));
-      cards.forEach(card => setCharacteristicCardState(card, shouldExpand));
-      syncAllCharacteristicsButton();
-    }
-    function highlightHistory(mode) {
-      const cellCard = document.getElementById('hist-card-cellular');
-      const humCard = document.getElementById('hist-card-humoral');
-      document.querySelectorAll('.hist-toggle').forEach(b => {
-        b.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
-        b.classList.add('text-slate-600');
-      });
-      const active = document.getElementById(`hist-btn-${mode}`);
-      active.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
-      active.classList.remove('text-slate-600');
-
-      if (mode === 'both') {
-        cellCard.classList.remove('opacity-40', 'scale-95');
-        humCard.classList.remove('opacity-40', 'scale-95');
-      } else if (mode === 'cellular') {
-        cellCard.classList.remove('opacity-40', 'scale-95');
-        humCard.classList.add('opacity-40', 'scale-95');
-      } else {
-        humCard.classList.remove('opacity-40', 'scale-95');
-        cellCard.classList.add('opacity-40', 'scale-95');
-      }
-    }
-
     // -------------------------------------------------------------------------
     // MODULE 1: INTERACTIVE HEMATOPOIETIC LINEAGE EXPLORER
     // -------------------------------------------------------------------------
