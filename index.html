@@ -333,7 +333,7 @@
                     <button data-node="neutrophil" onclick="selectLineageNode('neutrophil')" class="lineage-node px-2.5 py-1 rounded-lg border-2 border-amber-400 bg-amber-50 text-xs font-bold text-amber-950">Neutrophil</button>
                     <button data-node="eosinophil" onclick="selectLineageNode('eosinophil')" class="lineage-node px-2.5 py-1 rounded-lg border-2 border-amber-400 bg-amber-50 text-xs font-bold text-amber-950">Eosinophil</button>
                     <button data-node="basophil" onclick="selectLineageNode('basophil')" class="lineage-node px-2.5 py-1 rounded-lg border-2 border-amber-400 bg-amber-50 text-xs font-bold text-amber-950">Basophil</button>
-                    <button data-node="mast_precursor" onclick="selectLineageNode('mast_precursor')" class="lineage-node px-2.5 py-1 rounded-lg border border-amber-200 bg-slate-50 text-xs font-semibold text-slate-800">Unknown Precursor of Mast Cell</button>
+                    <button data-node="mast_precursor" onclick="selectLineageNode('mast_precursor')" class="lineage-node px-2.5 py-1 rounded-lg border border-amber-200 bg-slate-50 text-xs font-semibold text-slate-800">Precursor of Mast Cell</button>
                     <button data-node="monocyte" onclick="selectLineageNode('monocyte')" class="lineage-node px-2.5 py-1 rounded-lg border border-teal-300 bg-teal-50 text-xs font-semibold text-teal-900">Monocyte</button>
                   </div>
                 </div>
@@ -746,7 +746,7 @@
         title: 'Granulocyte / Macrophage Progenitor',
         compartment: 'Bone Marrow',
         path: ['hsc', 'cmp', 'gmp'],
-        desc: 'Gives rise in the blood to immature dendritic cells, granulocytes (neutrophils, eosinophils, basophils), unknown precursor of mast cells, and monocytes.'
+        desc: 'Gives rise in the blood to immature dendritic cells, granulocytes (neutrophils, eosinophils, basophils), precursor of mast cells, and monocytes.'
       },
       mep: {
         title: 'Megakaryocyte / Erythrocyte Progenitor',
@@ -833,7 +833,7 @@
         desc: 'Myeloid granulocyte (polymorphonuclear leukocyte) originating in bone marrow and circulating in blood (0.5–1.0% of circulating WBCs).'
       },
       mast_precursor: {
-        title: 'Unknown Precursor of Mast Cell',
+        title: 'Precursor of Mast Cell',
         compartment: 'Blood',
         path: ['hsc', 'cmp', 'gmp', 'mast_precursor', 'mast_cell'],
         desc: 'Mast cells develop in bone marrow and migrate via blood as immature precursors into non-lymphoid tissues.'
