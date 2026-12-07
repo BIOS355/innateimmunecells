@@ -52,16 +52,7 @@
     .flip-card-back {
       transform: rotateY(180deg);
     }
-    /* Subtle pulse for active SVG elements */
-    @keyframes softPulse {
-      0%, 100% { opacity: 0.9; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.04); }
-    }
-    .svg-pulse {
-      animation: softPulse 2.2s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
+    
     /* Custom scrollbar for lineage container on small screens */
     .thin-scroll::-webkit-scrollbar {
       height: 6px;
@@ -513,22 +504,21 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <h3 class="text-xl font-bold text-slate-900">Simulator 1: Phagocytosis &amp; Neutrophil Respiratory Burst</h3>
-            <p class="text-sm text-slate-500">Click through all 5 stages to watch the mechanism unfold.</p>
+            <p class="text-sm text-slate-500">Click through all 4 stages to watch the mechanism unfold.</p>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="changePhagoStep(-1)" id="phago-prev" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">← Previous</button>
-            <span id="phago-step-counter" class="text-xs font-bold text-slate-500 px-2">Step 1 / 5</span>
+            <span id="phago-step-counter" class="text-xs font-bold text-slate-500 px-2">Step 1 / 4</span>
             <button onclick="changePhagoStep(1)" id="phago-next" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 disabled:opacity-40 transition">Next →</button>
           </div>
         </div>
 
         <!-- Step Selector Pills -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button onclick="setPhagoStep(0)" id="phago-tab-0" class="phago-tab px-3 py-2 rounded-xl text-xs font-bold text-left border transition">1. Recognition</button>
           <button onclick="setPhagoStep(1)" id="phago-tab-1" class="phago-tab px-3 py-2 rounded-xl text-xs font-bold text-left border transition">2. Internalization</button>
           <button onclick="setPhagoStep(2)" id="phago-tab-2" class="phago-tab px-3 py-2 rounded-xl text-xs font-bold text-left border transition">3. Fusion</button>
-          <button onclick="setPhagoStep(3)" id="phago-tab-3" class="phago-tab px-3 py-2 rounded-xl text-xs font-bold text-left border transition">4. Resp. Burst</button>
-          <button onclick="setPhagoStep(4)" id="phago-tab-4" class="phago-tab px-3 py-2 rounded-xl text-xs font-bold text-left border transition">5. ROS Killing</button>
+          <button onclick="setPhagoStep(3)" id="phago-tab-3" class="phago-tab px-3 py-2 rounded-xl text-xs font-bold text-left border transition">4. Resp. Burst &amp; ROS</button>
         </div>
 
         <!-- Interactive SVG + Step Explanation -->
@@ -605,7 +595,7 @@
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button onclick="loadMatchRound(0)" id="mround-0" class="mround-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition">Round 1: Neutrophil Granules</button>
-            <button onclick="loadMatchRound(1)" id="mround-1" class="mround-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Round 2: Granulocyte Staining &amp; %</button>
+            <button onclick="loadMatchRound(1)" id="mround-1" class="mround-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Round 2: Granulocytes &amp; WBC %</button>
             <button onclick="loadMatchRound(2)" id="mround-2" class="mround-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Round 3: Key Concepts</button>
           </div>
         </div>
@@ -1292,7 +1282,7 @@
         title: 'Step 1: Recognition (PRRs & PAMPs / DAMPs)',
         badge: 'Surface Binding',
         bullets: [
-          'Receptors of the immune system known as <strong>Pattern Recognition Receptors (PRRs)</strong> bind to common microbial structures known as <strong>Pathogen Associated Molecular Patterns (PAMPs)</strong> on microbes such as bacteria and yeast.',
+          'Receptors of the immune system known as <strong>Pattern Recognition Receptors (PRRs)</strong> bind to common microbial structures known as <strong>Pathogen Associated Molecular Patterns (PAMPs)</strong> on microorganisms such as bacteria and yeast.',
           'Some PRRs can also recognize self-derived host molecules flagging problems: <strong>DAMPs (damage-associated molecular patterns)</strong>.',
           'This interaction triggers an immune response (phagocytosis, cytokine production, etc.).'
         ],
@@ -1304,10 +1294,10 @@
             <path d="M168,162 L180,148 M252,162 L240,148" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
             <rect x="160" y="156" width="16" height="12" rx="3" fill="#0d9488"/>
             <rect x="244" y="156" width="16" height="12" rx="3" fill="#0d9488"/>
-            <!-- Bacterium with PAMPs -->
-            <g class="svg-pulse">
-              <rect x="168" y="108" width="84" height="32" rx="16" fill="#e11d48" stroke="#9f1239" stroke-width="2.5"/>
-              <text x="210" y="128" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Bacterium</text>
+            <!-- Microorganism with PAMPs -->
+            <g>
+              <rect x="156" y="108" width="108" height="32" rx="16" fill="#e11d48" stroke="#9f1239" stroke-width="2.5"/>
+              <text x="210" y="128" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Microorganism</text>
             </g>
             <!-- Labels -->
             <text x="210" y="34" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">PRRs bind PAMPs (or DAMPs)</text>
@@ -1321,18 +1311,18 @@
         badge: 'Cytoskeletal Rearrangement',
         bullets: [
           '<strong>Phagocytosis</strong> is the ability of cells to internalize particulate matter.',
-          '<strong>Cytoskeletal rearrangement</strong> allows internalization of bound microbes.',
-          'The internalized vesicle containing the microbe is called a <strong>phagosome</strong>.'
+          '<strong>Cytoskeletal rearrangement</strong> allows internalization of bound microorganisms.',
+          'The internalized vesicle containing the microorganism is called a <strong>phagosome</strong>.'
         ],
         svg: `
           <svg viewBox="0 0 420 260" class="w-full h-auto">
             <rect x="0" y="55" width="420" height="205" fill="#fef9c3" rx="12"/>
             <line x1="0" y1="55" x2="420" y2="55" stroke="#64748b" stroke-width="5"/>
             <!-- Phagosome -->
-            <g class="svg-pulse">
+            <g>
               <circle cx="210" cy="155" r="56" fill="#ffffff" stroke="#64748b" stroke-width="5"/>
-              <rect x="172" y="139" width="76" height="30" rx="15" fill="#e11d48" stroke="#9f1239" stroke-width="2"/>
-              <text x="210" y="158" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Microbe</text>
+              <rect x="160" y="140" width="100" height="30" rx="15" fill="#e11d48" stroke="#9f1239" stroke-width="2"/>
+              <text x="210" y="159" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Microorganism</text>
             </g>
             <!-- Arrow down -->
             <path d="M210,66 L210,90" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
@@ -1346,103 +1336,76 @@
         title: 'Step 3: Granule & Lysosome Fusion',
         badge: 'Phagolysosome Formation',
         bullets: [
-          'The phagosome fuses with a <strong>lysosome</strong> in order to destroy microbes, forming the <strong>phagolysosome</strong>.',
+          'The phagosome fuses with a <strong>lysosome</strong> in order to destroy microorganisms, forming the <strong>phagolysosome</strong>.',
           'In neutrophils, granules not only can release their content in the extracellular space—<strong>primary and secondary granules</strong> can also fuse with the phagosome.'
         ],
         svg: `
           <svg viewBox="0 0 420 260" class="w-full h-auto">
             <rect x="0" y="40" width="420" height="220" fill="#f1f5f9" rx="12"/>
             <!-- Central Phagosome -->
-            <circle cx="210" cy="150" r="52" fill="#ffffff" stroke="#64748b" stroke-width="4"/>
-            <rect x="176" y="137" width="68" height="26" rx="13" fill="#e11d48"/>
-            <text x="210" y="154" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Phagosome</text>
+            <circle cx="210" cy="150" r="56" fill="#ffffff" stroke="#64748b" stroke-width="4"/>
+            <text x="210" y="122" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Phagosome</text>
+            <rect x="163" y="138" width="94" height="28" rx="14" fill="#e11d48"/>
+            <text x="210" y="156" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Microorganism</text>
             <!-- Lysosome -->
-            <g class="svg-pulse">
+            <g>
               <circle cx="80" cy="85" r="28" fill="#6366f1" stroke="#312e81" stroke-width="3"/>
               <text x="80" y="89" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Lysosome</text>
             </g>
-            <path d="M112,102 L152,122" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
+            <path d="M112,102 L148,120" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
             <!-- Secondary Granule -->
-            <g class="svg-pulse">
+            <g>
               <circle cx="80" cy="215" r="26" fill="#f97316" stroke="#9a3412" stroke-width="3"/>
               <text x="80" y="213" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">Secondary</text>
               <text x="80" y="224" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">Granule</text>
             </g>
-            <path d="M112,198 L152,178" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+            <path d="M112,198 L148,180" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
             <!-- Primary Granule -->
-            <g class="svg-pulse">
+            <g>
               <circle cx="340" cy="215" r="26" fill="#eab308" stroke="#854d0e" stroke-width="3"/>
               <text x="340" y="213" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="700">Primary</text>
               <text x="340" y="224" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="700">Granule</text>
             </g>
-            <path d="M308,198 L268,178" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
+            <path d="M308,198 L272,180" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>
             <text x="210" y="26" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Fusion Forms the Phagolysosome</text>
           </svg>
         `
       },
       {
-        title: 'Step 4: Respiratory Burst & Acidification',
-        badge: 'NADPH Oxidase & Ion Influx',
+        title: 'Step 4: Respiratory Burst & ROS Killing',
+        badge: 'NADPH Oxidase & Reactive Oxygen Species',
         bullets: [
-          '<strong>Rac</strong> induces assembly of a functional <strong>NADPH oxidase</strong> in the phagolysosome membrane.',
-          'NADPH oxidase uses oxygen (O₂) to generate <strong>superoxide anion (O₂⁻)</strong>.',
-          '<strong>Respiratory burst:</strong> increased consumption of O₂ by neutrophils to generate reactive oxygen species (ROS).',
-          '<strong>Acidification</strong> as a result of <strong>K⁺ ion influx</strong> releases granule proteases from the granule matrix.'
+          '<strong>Respiratory burst:</strong> activated neutrophils rapidly consume oxygen (O₂) via <strong>NADPH oxidase</strong> on the phagolysosome membrane to generate <strong>superoxide anion (O₂⁻)</strong>.',
+          '<strong>Why ROS are important:</strong> Reactive oxygen species (ROS) are potent antimicrobial oxidants that damage microbial membranes, proteins, and DNA, enabling phagocytes to rapidly destroy engulfed pathogens inside the phagolysosome.',
+          '<strong>Key ROS in neutrophilic phagolysosomes:</strong> <strong>superoxide anion (O₂⁻)</strong>, <strong>hydrogen peroxide (H₂O₂)</strong>, <strong>hydroxylic radical (OH•)</strong>, <strong>hypochlorite (OCl⁻)</strong>, and <strong>hypobromite (OBr⁻)</strong>.'
         ],
         svg: `
           <svg viewBox="0 0 420 260" class="w-full h-auto">
             <rect x="0" y="40" width="420" height="220" fill="#f1f5f9" rx="12"/>
             <!-- Phagolysosome -->
-            <circle cx="210" cy="150" r="76" fill="#ffedd5" stroke="#64748b" stroke-width="5"/>
-            <!-- NADPH Oxidase Complex on Membrane -->
-            <g class="svg-pulse">
-              <rect x="116" y="168" width="38" height="22" rx="6" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
-              <text x="80" y="182" text-anchor="middle" fill="#14532d" font-size="10" font-weight="800">NADPH</text>
-              <text x="80" y="194" text-anchor="middle" fill="#14532d" font-size="10" font-weight="800">oxidase (Rac)</text>
-            </g>
-            <!-- O2- inside -->
-            <circle cx="176" cy="184" r="16" fill="#0284c7"/>
-            <text x="176" y="188" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">O₂⁻</text>
-            <!-- K+ influx -->
-            <path d="M296,95 L258,125" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
-            <polygon points="256,118 264,129 250,130" fill="#0f172a"/>
-            <text x="315" y="92" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">K⁺ influx</text>
-            <text x="248" y="150" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">Acidification</text>
-            <text x="248" y="164" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">→ Proteases</text>
-            <text x="210" y="26" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">NADPH Oxidase &amp; K⁺ Ion Influx</text>
-          </svg>
-        `
-      },
-      {
-        title: 'Step 5: ROS & Microbial Destruction',
-        badge: 'Reactive Oxygen Species',
-        bullets: [
-          '<strong>Reactive oxygen species (ROS)</strong> in neutrophilic phagolysosomes destroy the internalized microbe:',
-          '• <strong>Superoxide anion (O₂⁻)</strong>',
-          '• <strong>Hydrogen peroxide (H₂O₂)</strong> (formed via <strong>SOD</strong>)',
-          '• <strong>Hydroxylic radical (OH•)</strong>',
-          '• <strong>Hypochlorite (OCl⁻)</strong> &amp; <strong>Hypobromite (OBr⁻)</strong>'
-        ],
-        svg: `
-          <svg viewBox="0 0 420 260" class="w-full h-auto">
-            <rect x="0" y="40" width="420" height="220" fill="#f1f5f9" rx="12"/>
             <circle cx="210" cy="150" r="78" fill="#fef3c7" stroke="#64748b" stroke-width="5"/>
-            <!-- Fragmented Microbe -->
+            <!-- NADPH Oxidase Complex on Membrane -->
+            <g>
+              <rect x="114" y="139" width="38" height="22" rx="6" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+              <text x="64" y="148" text-anchor="middle" fill="#14532d" font-size="10" font-weight="800">NADPH</text>
+              <text x="64" y="160" text-anchor="middle" fill="#14532d" font-size="10" font-weight="800">oxidase</text>
+            </g>
+            <!-- Fragmented Microorganism -->
             <polygon points="195,140 212,130 208,150" fill="#e11d48"/>
             <polygon points="215,152 232,144 224,164" fill="#e11d48"/>
             <polygon points="188,158 205,156 196,172" fill="#e11d48"/>
             <!-- ROS Badges -->
-            <g class="svg-pulse">
-              <rect x="150" y="96" width="44" height="22" rx="11" fill="#0284c7"/>
-              <text x="172" y="111" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">H₂O₂</text>
-              <rect x="224" y="96" width="46" height="22" rx="11" fill="#0d9488"/>
-              <text x="247" y="111" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">OCl⁻</text>
-              <rect x="148" y="182" width="42" height="22" rx="11" fill="#4f46e5"/>
-              <text x="169" y="197" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">O₂⁻</text>
-              <rect x="220" y="182" width="50" height="22" rx="11" fill="#d97706"/>
-              <text x="245" y="197" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">OH• / OBr⁻</text>
+            <g>
+              <rect x="152" y="96" width="44" height="22" rx="11" fill="#0284c7"/>
+              <text x="174" y="111" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">H₂O₂</text>
+              <rect x="222" y="96" width="46" height="22" rx="11" fill="#0d9488"/>
+              <text x="245" y="111" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">OCl⁻</text>
+              <rect x="150" y="182" width="42" height="22" rx="11" fill="#4f46e5"/>
+              <text x="171" y="197" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">O₂⁻</text>
+              <rect x="218" y="182" width="52" height="22" rx="11" fill="#d97706"/>
+              <text x="244" y="197" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">OH• / OBr⁻</text>
             </g>
-            <text x="210" y="26" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">ROS Destroy the Internalized Microbe</text>
+            <text x="210" y="26" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Respiratory Burst &amp; ROS Microbial Killing</text>
           </svg>
         `
       }
@@ -1453,10 +1416,7 @@
     function setPhagoStep(idx) {
       currentPhagoStep = idx;
       const step = phagoSteps[idx];
-      document.getElementById('phago-step-counter').textContent = `Step ${idx + 1} / 5`;
-      document.getElementById('phago-prev').disabled = idx === 0;
-      document.getElementById('phago-next').disabled = idx === phagoSteps.length - 1;
-
+      document.getElementById('phago-step-counter').textContent = `Step ${idx + 1} / ${phagoSteps.length}`;
       document.querySelectorAll('.phago-tab').forEach((btn, i) => {
         if (i === idx) {
           btn.classList.add('bg-teal-600', 'text-white', 'border-teal-600');
@@ -1570,9 +1530,9 @@
         { id: 't', term: 'Tertiary (Gelatinase) Granules', def: 'Contain less antimicrobial peptides and more metalloproteinases.' }
       ],
       [
-        { id: 'n', term: 'Neutrophil', def: 'Neutral pH dye • 40–60% of circulating WBCs.' },
-        { id: 'e', term: 'Eosinophil', def: 'Acidic pH dye (eosin) • 1–4% of circulating WBCs.' },
-        { id: 'b', term: 'Basophil', def: 'Basic pH dye • 0.5–1.0% of circulating WBCs.' }
+        { id: 'n', term: 'Neutrophil', def: '40–60% of circulating WBCs; most abundant immune cells with a polylobate nucleus.' },
+        { id: 'e', term: 'Eosinophil', def: '1–4% of circulating WBCs; important in killing antibody-coated parasites and allergic reactions.' },
+        { id: 'b', term: 'Basophil', def: '0.5–1.0% of circulating WBCs; histamine-rich granules involved in allergic and anti-parasitic responses.' }
       ],
       [
         { id: 'prr', term: 'PRRs', def: 'Pattern Recognition Receptors that bind common microbial structures (PAMPs) or DAMPs.' },
@@ -1727,10 +1687,10 @@
         explanation: 'Some PRRs can recognize self-derived host molecules that flag problems, known as DAMPs (damage-associated molecular patterns).'
       },
       {
-        q: 'Which granulocyte is stained by an acidic pH dye (eosin) and makes up 1–4% of circulating white blood cells?',
+        q: 'Which granulocyte makes up 1–4% of circulating white blood cells and is important in killing antibody-coated parasites and allergic reactions?',
         options: ['Neutrophil', 'Basophil', 'Eosinophil', 'Mast cell'],
         answer: 2,
-        explanation: 'Eosinophils stain with an acidic pH dye (eosin) and represent 1–4% of circulating WBCs (Neutrophils: neutral pH, 40–60%; Basophils: basic pH, 0.5–1.0%).'
+        explanation: 'Eosinophils represent 1–4% of circulating WBCs and play key roles in killing antibody-coated parasites, helminths, and allergic reactions (Neutrophils: 40–60%; Basophils: 0.5–1.0%).'
       },
       {
         q: 'Which type of neutrophil granule contains mostly iron-binding proteins such as lactoferrin?',
@@ -1744,10 +1704,15 @@
         explanation: 'Secondary (specific) granules contain mostly iron-binding proteins such as lactoferrin. Primary granules contain antimicrobial peptides and hydrolytic enzymes (elastases, myeloperoxidases), and tertiary granules contain more metalloproteinases.'
       },
       {
-        q: 'During the neutrophil respiratory burst, what induces assembly of a functional NADPH oxidase in the phagolysosome membrane to generate superoxide anion (O₂⁻)?',
-        options: ['SOD', 'Rac', 'Histamine', 'Lactoferrin'],
+        q: 'Why are reactive oxygen species (ROS) generated during the neutrophil respiratory burst important?',
+        options: [
+          'They present microbial antigens directly to T cells in lymph nodes',
+          'They act as potent antimicrobial oxidants that damage microbial membranes, proteins, and DNA to kill engulfed pathogens inside the phagolysosome',
+          'They stimulate monocytes to differentiate into erythrocytes',
+          'They prevent lysosomes from fusing with phagosomes'
+        ],
         answer: 1,
-        explanation: 'Rac induces assembly of a functional NADPH oxidase in the phagolysosome membrane, which uses O₂ to generate superoxide anion (O₂⁻).'
+        explanation: 'During the respiratory burst, NADPH oxidase uses O₂ to generate ROS (such as O₂⁻, H₂O₂, OH•, OCl⁻, and OBr⁻), which damage microbial membranes, proteins, and DNA to rapidly destroy engulfed pathogens.'
       },
       {
         q: 'What is the primary purpose of Neutrophil Extracellular Traps (NETs)?',
