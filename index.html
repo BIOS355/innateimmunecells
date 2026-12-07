@@ -29,30 +29,7 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
-    /* Smooth card flip for Module 1 Characteristics */
-    .flip-card {
-      perspective: 1000px;
-    }
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-    .flip-card.flipped .flip-card-inner {
-      transform: rotateY(180deg);
-    }
-    .flip-card-front, .flip-card-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .flip-card-back {
-      transform: rotateY(180deg);
-    }
-    
+       
     /* Custom scrollbar for lineage container on small screens */
     .thin-scroll::-webkit-scrollbar {
       height: 6px;
@@ -131,106 +108,91 @@
 
       <!-- Section A: 4 Main Characteristics -->
       <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h3 class="text-xl font-bold text-slate-900">4 Main Characteristics of the Innate Immune System</h3>
-            <p class="text-sm text-slate-500">Click any card to flip and reveal the core characteristic.</p>
+            <p class="text-sm text-slate-500">Core features of innate immunity, with an optional side-by-side contrast against adaptive immunity.</p>
           </div>
-          <button onclick="flipAllCharacteristics()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 transition">
-            Flip All Cards
+          <button onclick="toggleAdaptiveContrast()" id="contrast-toggle-btn" aria-expanded="false"
+            class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">
+            <span>Compare vs. Adaptive Immunity</span>
           </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- Card 1 -->
-          <div class="flip-card h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
-            <div class="flip-card-inner">
-              <div class="flip-card-front bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-teal-400 transition flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-bold flex items-center justify-center text-sm">1</span>
-                  <span class="text-xs font-medium text-slate-400">Click to reveal</span>
-                </div>
-                <div>
-                  <h4 class="text-lg font-bold text-slate-900">General Recognition</h4>
-                  <p class="text-xs text-slate-500 mt-1">What structures does it detect?</p>
-                </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-teal-50 text-teal-700 font-bold flex items-center justify-center text-xs shrink-0">1</span>
+                <h4 class="text-base font-bold text-slate-900">General Recognition</h4>
               </div>
-              <div class="flip-card-back bg-teal-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-teal-100">Characteristic 1</span>
-                <p class="text-sm font-medium leading-relaxed">
-                  Can recognize general structures on microorganisms (and dying/damaged cells).
-                </p>
-                <span class="text-xs text-teal-200">Click to flip back</span>
-              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Can recognize general structures on microorganisms (and dying/damaged cells).
+              </p>
+            </div>
+            <div class="adaptive-contrast hidden pt-3 border-t border-slate-100">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded mb-1">vs. Adaptive Immunity</span>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Recognizes <strong>highly specific antigens</strong> using clonally distributed B- and T-cell receptors.
+              </p>
             </div>
           </div>
 
           <!-- Card 2 -->
-          <div class="flip-card h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
-            <div class="flip-card-inner">
-              <div class="flip-card-front bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-amber-400 transition flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 font-bold flex items-center justify-center text-sm">2</span>
-                  <span class="text-xs font-medium text-slate-400">Click to reveal</span>
-                </div>
-                <div>
-                  <h4 class="text-lg font-bold text-slate-900">Rapid Response</h4>
-                  <p class="text-xs text-slate-500 mt-1">When do these cells act?</p>
-                </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 font-bold flex items-center justify-center text-xs shrink-0">2</span>
+                <h4 class="text-base font-bold text-slate-900">Rapid Response</h4>
               </div>
-              <div class="flip-card-back bg-amber-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-amber-100">Characteristic 2</span>
-                <p class="text-sm font-medium leading-relaxed">
-                  Are generally the first to respond to infections.
-                </p>
-                <span class="text-xs text-amber-200">Click to flip back</span>
-              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Are generally the first to respond to infections.
+              </p>
+            </div>
+            <div class="adaptive-contrast hidden pt-3 border-t border-slate-100">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded mb-1">vs. Adaptive Immunity</span>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Requires <strong>days to weeks</strong> to mount a primary response as antigen-specific lymphocytes expand.
+              </p>
             </div>
           </div>
 
           <!-- Card 3 -->
-          <div class="flip-card h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
-            <div class="flip-card-inner">
-              <div class="flip-card-front bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-indigo-400 transition flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center text-sm">3</span>
-                  <span class="text-xs font-medium text-slate-400">Click to reveal</span>
-                </div>
-                <div>
-                  <h4 class="text-lg font-bold text-slate-900">No Memory</h4>
-                  <p class="text-xs text-slate-500 mt-1">Does it remember past pathogens?</p>
-                </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 font-bold flex items-center justify-center text-xs shrink-0">3</span>
+                <h4 class="text-base font-bold text-slate-900">No Memory</h4>
               </div>
-              <div class="flip-card-back bg-indigo-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100">Characteristic 3</span>
-                <p class="text-sm font-medium leading-relaxed">
-                  Cannot generate memory.
-                </p>
-                <span class="text-xs text-indigo-200">Click to flip back</span>
-              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Cannot generate memory.
+              </p>
+            </div>
+            <div class="adaptive-contrast hidden pt-3 border-t border-slate-100">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded mb-1">vs. Adaptive Immunity</span>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Generates <strong>long-term immunological memory</strong> for faster, stronger responses upon re-exposure.
+              </p>
             </div>
           </div>
 
           <!-- Card 4 -->
-          <div class="flip-card h-44 cursor-pointer" onclick="this.classList.toggle('flipped')">
-            <div class="flip-card-inner">
-              <div class="flip-card-front bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-rose-400 transition flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 font-bold flex items-center justify-center text-sm">4</span>
-                  <span class="text-xs font-medium text-slate-400">Click to reveal</span>
-                </div>
-                <div>
-                  <h4 class="text-lg font-bold text-slate-900">Non-Acquired</h4>
-                  <p class="text-xs text-slate-500 mt-1">How is it established?</p>
-                </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 font-bold flex items-center justify-center text-xs shrink-0">4</span>
+                <h4 class="text-base font-bold text-slate-900">Non-Acquired</h4>
               </div>
-              <div class="flip-card-back bg-rose-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-rose-100">Characteristic 4</span>
-                <p class="text-sm font-medium leading-relaxed">
-                  It is not acquired over time.
-                </p>
-                <span class="text-xs text-rose-200">Click to flip back</span>
-              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                It is not acquired over time.
+              </p>
+            </div>
+            <div class="adaptive-contrast hidden pt-3 border-t border-slate-100">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded mb-1">vs. Adaptive Immunity</span>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                <strong>Acquired over time</strong> through exposure to specific pathogens or immunization.
+              </p>
             </div>
           </div>
         </div>
@@ -697,13 +659,26 @@
     // -------------------------------------------------------------------------
     // MODULE 1: CHARACTERISTICS & HISTORY
     // -------------------------------------------------------------------------
-    function flipAllCharacteristics() {
-      const cards = document.querySelectorAll('.flip-card');
-      const allFlipped = Array.from(cards).every(c => c.classList.contains('flipped'));
-      cards.forEach(c => {
-        if (allFlipped) c.classList.remove('flipped');
-        else c.classList.add('flipped');
+    function toggleAdaptiveContrast() {
+      const panels = document.querySelectorAll('.adaptive-contrast');
+      const btn = document.getElementById('contrast-toggle-btn');
+      const isHidden = panels[0].classList.contains('hidden');
+
+      panels.forEach(panel => {
+        if (isHidden) panel.classList.remove('hidden');
+        else panel.classList.add('hidden');
       });
+
+      btn.setAttribute('aria-expanded', String(isHidden));
+      if (isHidden) {
+        btn.classList.remove('bg-slate-900', 'text-white', 'hover:bg-slate-800');
+        btn.classList.add('bg-sky-600', 'text-white', 'hover:bg-sky-700');
+        btn.innerHTML = '<span>Hide Adaptive Comparison</span>';
+      } else {
+        btn.classList.add('bg-slate-900', 'text-white', 'hover:bg-slate-800');
+        btn.classList.remove('bg-sky-600', 'text-white', 'hover:bg-sky-700');
+        btn.innerHTML = '<span>Compare vs. Adaptive Immunity</span>';
+      }
     }
 
     function highlightHistory(mode) {
