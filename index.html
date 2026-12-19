@@ -612,8 +612,7 @@
             <div>
               <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 mb-1">Active Check 1B • Molecular Mechanism</span>
               <h4 class="text-base font-extrabold text-slate-900">Phagolysosome &amp; Respiratory Burst Checkpoint</h4>
-            </div>
-            <span id="phago-mech-progress" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">1 / 4</span>
+            </div><span id="phago-mech-progress" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">1 / 3</span>          
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
@@ -1684,18 +1683,7 @@
     // -------------------------------------------------------------------------
     const phagoMechPrompts = [
       {
-        q: '1. Rac Regulation: What role does Rac play on the phagolysosome membrane?',
-        opts: [
-          'Rac induces assembly of a functional NADPH oxidase in the phagolysosome membrane, leading to generation of O₂⁻',
-          'Rac blocks lysosomes from fusing with primary and secondary granules',
-          'Rac degrades extracellular chromatin during NET release',
-          'Rac binds iron inside secondary (specific) granules'
-        ],
-        ans: 0,
-        fb: 'Correct! Rac induces assembly of a functional NADPH oxidase in the phagolysosome membrane, leading to generation of superoxide anion (O₂⁻).'
-      },
-      {
-        q: '2. NADPH Oxidase & Respiratory Burst: What happens during the neutrophil respiratory burst?',
+        q: '1. NADPH Oxidase & Respiratory Burst: What happens during the neutrophil respiratory burst?',
         opts: [
           'Increased consumption of O₂ by neutrophils via NADPH oxidase to generate superoxide anion (O₂⁻) and downstream ROS',
           'Decreased consumption of O₂ so anaerobic bacteria cannot replicate in the phagosome',
@@ -1706,7 +1694,7 @@
         fb: 'Correct! The respiratory burst is the increased consumption of O₂ by neutrophils, where NADPH oxidase uses O₂ to generate O₂⁻ and other reactive oxygen species (ROS).'
       },
       {
-        q: '3. Granule Protease Release: How are granule proteases released from the granule matrix inside the phagolysosome?',
+        q: '2. Granule Protease Release: How are granule proteases released from the granule matrix inside the phagolysosome?',
         opts: [
           'Acidification as a result of ion influx releases granule proteases from the granule matrix',
           'Binding of PAMPs to DAMPs dissolves the phagolysosome membrane',
@@ -1717,7 +1705,7 @@
         fb: 'Correct! Acidification as a result of ion influx releases granule proteases from the granule matrix.'
       },
       {
-        q: '4. The 5 ROS: Which set lists all five reactive oxygen species (ROS) generated in neutrophilic phagolysosomes?',
+        q: '3. The 5 ROS: Which set lists all five reactive oxygen species (ROS) generated in neutrophilic phagolysosomes?',
         opts: [
           'Superoxide anion (O₂⁻), hydrogen peroxide (H₂O₂), hydroxylic radical (OH•), hypochlorite (OCl⁻), and hypobromite (OBr⁻)',
           'Superoxide anion (O₂⁻), lactoferrin, elastase, myeloperoxidase, and histamine',
