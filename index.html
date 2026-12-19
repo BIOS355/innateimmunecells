@@ -531,7 +531,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- MODULE 3: KILLING MECHANISMS                                      -->
+    <!-- MODULE 3: KILLING MECHANISMS                                          -->
     <!-- ===================================================================== -->
     <section id="module-mechanisms" class="module-section hidden space-y-10">
       <!-- Intro Banner -->
@@ -550,7 +550,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <h3 class="text-xl font-bold text-slate-900">Simulator 1: Phagocytosis &amp; Neutrophil Respiratory Burst</h3>
-            <p class="text-sm text-slate-500">Click through all 4 stages to watch the mechanism unfold.</p>
+            <p class="text-sm text-slate-500">Click through all 4 stages to watch the mechanism unfold, then complete the sequence and mechanism checks below.</p>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="changePhagoStep(-1)" id="phago-prev" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition">← Previous</button>
@@ -578,6 +578,50 @@
             <!-- Dynamic text rendered by JS -->
           </div>
         </div>
+
+        <!-- ACTIVE UPGRADE 1A: Phagocytosis Step-Ordering Challenge -->
+        <div class="pt-6 border-t border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 mb-1">Active Check 1A • Sequencing</span>
+              <h4 class="text-base font-extrabold text-slate-900">Order the 4 Stages of Phagocytosis &amp; Killing</h4>
+              <p class="text-xs text-slate-500">Click the scrambled stage cards below in chronological order (Step 1 → Step 4).</p>
+            </div>
+            <div class="flex items-center gap-3 self-start sm:self-auto">
+              <span id="phago-order-score" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">0 / 4 Ordered</span>
+              <button onclick="resetPhagoOrder()" class="text-xs font-bold text-slate-500 hover:text-slate-900 underline">Shuffle / Reset</button>
+            </div>
+          </div>
+
+          <!-- Numbered Target Slots -->
+          <div id="phago-order-slots" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Shuffled Stage Cards -->
+          <div id="phago-order-pool" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <p id="phago-order-fb" class="text-xs font-semibold text-slate-500">Select Step 1 from the shuffled stages above.</p>
+        </div>
+
+        <!-- ACTIVE UPGRADE 1B: Phagolysosome & Respiratory Burst Mechanism Check -->
+        <div class="pt-6 border-t border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 mb-1">Active Check 1B • Molecular Mechanism</span>
+              <h4 class="text-base font-extrabold text-slate-900">Phagolysosome &amp; Respiratory Burst Checkpoint</h4>
+            </div>
+            <span id="phago-mech-progress" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">1 / 4</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <p id="phago-mech-q" class="text-sm font-bold text-slate-900 leading-snug"></p>
+            <div id="phago-mech-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="phago-mech-fb" class="text-xs font-semibold text-slate-500"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Simulator 2: Neutrophil Extracellular Traps (NETs) -->
@@ -585,7 +629,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <h3 class="text-xl font-bold text-slate-900">Simulator 2: Neutrophil Extracellular Traps (NETs)</h3>
-            <p class="text-sm text-slate-500">Toggle the neutrophil state to observe this unique form of cell death.</p>
+            <p class="text-sm text-slate-500">Toggle the neutrophil state to observe this unique form of cell death, then complete the decision prompt below.</p>
           </div>
           <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
             <button onclick="setNetState(0)" id="net-btn-0" class="net-btn px-3 py-2 rounded-lg text-xs font-bold transition">1. Resting Neutrophil</button>
@@ -602,6 +646,23 @@
           </div>
           <div id="net-text-panel" class="lg:col-span-6 space-y-4">
             <!-- Dynamic NETs text rendered by JS -->
+          </div>
+        </div>
+
+        <!-- ACTIVE UPGRADE 2: NETs Decision Prompt -->
+        <div class="pt-6 border-t border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 mb-1">Active Check 2 • Decision Prompt</span>
+              <h4 class="text-base font-extrabold text-slate-900">When &amp; At What Cost Are NETs Deployed?</h4>
+            </div>
+            <span id="nets-decision-step" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Decision 1 / 2</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+            <p id="nets-decision-q" class="text-sm font-bold text-slate-900 leading-snug"></p>
+            <div id="nets-decision-opts" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="nets-decision-fb" class="text-xs font-semibold text-slate-500"></div>
           </div>
         </div>
       </div>
@@ -1514,13 +1575,277 @@
         <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold border border-indigo-200">${s.badge}</span>
         <h4 class="text-xl font-extrabold text-slate-900">${s.title}</h4>
         <p class="text-sm text-slate-700 leading-relaxed">${s.text}</p>
-        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900 flex items-start gap-2.5">
-          <span class="font-extrabold text-rose-600 text-base leading-none">!</span>
-          <span><strong>Trade-off / Warning:</strong> NETs (or overactivation of neutrophils) can lead to <strong>tissue damage</strong>.</span>
-        </div>
       `;
     }
+// -------------------------------------------------------------------------
+    // MODULE 3 ACTIVE UPGRADE 1A: PHAGOCYTOSIS STEP-ORDERING
+    // -------------------------------------------------------------------------
+    const phagoOrderStages = [
+      {
+        order: 1,
+        label: 'PRR–PAMP / DAMP Binding',
+        detail: 'Pattern Recognition Receptors (PRRs) bind common microbial structures (PAMPs) or DAMPs to trigger an immune response.'
+      },
+      {
+        order: 2,
+        label: 'Phagosome Formation',
+        detail: 'Cytoskeletal rearrangement internalizes the bound microorganism into a vesicle called a phagosome.'
+      },
+      {
+        order: 3,
+        label: 'Phagolysosome Fusion',
+        detail: 'The phagosome fuses with a lysosome (and primary/secondary granules in neutrophils) to form the phagolysosome.'
+      },
+      {
+        order: 4,
+        label: 'Respiratory Burst & ROS',
+        detail: 'NADPH oxidase on the phagolysosome membrane consumes O₂ to generate reactive oxygen species (ROS) that destroy the microbe.'
+      }
+    ];
 
+    let phagoShuffledStages = [];
+    let phagoNextExpected = 1;
+
+    function resetPhagoOrder() {
+      phagoShuffledStages = shuffleArray([...phagoOrderStages]);
+      phagoNextExpected = 1;
+      document.getElementById('phago-order-fb').textContent = 'Select Step 1 from the shuffled stages above.';
+      document.getElementById('phago-order-fb').className = 'text-xs font-semibold text-slate-500';
+      renderPhagoOrder();
+    }
+
+    function renderPhagoOrder() {
+      document.getElementById('phago-order-score').textContent = `${phagoNextExpected - 1} / 4 Ordered`;
+
+      // Render numbered slots (1..4)
+      document.getElementById('phago-order-slots').innerHTML = [1, 2, 3, 4].map(stepNum => {
+        const placed = phagoOrderStages.find(s => s.order === stepNum && stepNum < phagoNextExpected);
+        if (placed) {
+          return `
+            <div class="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 space-y-1">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Step ${stepNum} • Locked</div>
+              <div class="text-xs font-extrabold text-slate-900">${placed.label}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-3 rounded-xl border-2 border-dashed ${stepNum === phagoNextExpected ? 'border-teal-400 bg-teal-50/30' : 'border-slate-200 bg-slate-50/60'} flex items-center justify-center min-h-[62px]">
+            <span class="text-xs font-bold ${stepNum === phagoNextExpected ? 'text-teal-700' : 'text-slate-400'}">
+              ${stepNum === phagoNextExpected ? `Select Step ${stepNum}...` : `Step ${stepNum}`}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      // Render scrambled pool cards
+      document.getElementById('phago-order-pool').innerHTML = phagoShuffledStages.map(stage => {
+        const isPlaced = stage.order < phagoNextExpected;
+        return `
+          <button onclick="selectPhagoOrderStage(${stage.order})" ${isPlaced ? 'disabled' : ''}
+            class="text-left p-3.5 rounded-xl border-2 transition ${isPlaced
+              ? 'border-slate-200 bg-slate-100 text-slate-400 opacity-50 cursor-default'
+              : 'border-slate-200 bg-white hover:border-teal-500 text-slate-800 shadow-sm'}">
+            <div class="text-xs font-extrabold">${stage.label}</div>
+            <div class="text-[11px] mt-0.5 leading-snug ${isPlaced ? 'text-slate-400' : 'text-slate-600'}">${stage.detail}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPhagoOrderStage(chosenOrder) {
+      if (chosenOrder !== phagoNextExpected) {
+        const fb = document.getElementById('phago-order-fb');
+        fb.className = 'text-xs font-semibold text-rose-600';
+        if (phagoNextExpected === 1) {
+          fb.textContent = 'Not yet — the phagocyte must first recognize and bind the microbe via surface receptors (Step 1).';
+        } else if (phagoNextExpected === 2) {
+          fb.textContent = 'Not yet — after PRR binding, the bound microbe must first be internalized into a vesicle (Step 2).';
+        } else if (phagoNextExpected === 3) {
+          fb.textContent = 'Not yet — the phagosome must fuse with lysosomes and granules before the respiratory burst occurs inside the phagolysosome (Step 3).';
+        }
+        return;
+      }
+
+      const matched = phagoOrderStages.find(s => s.order === chosenOrder);
+      phagoNextExpected++;
+      renderPhagoOrder();
+
+      const fb = document.getElementById('phago-order-fb');
+      fb.className = 'text-xs font-semibold text-emerald-700';
+      if (phagoNextExpected > 4) {
+        fb.textContent = 'Complete! Sequence verified: PRR–PAMP/DAMP binding → Phagosome → Phagolysosome → Respiratory burst & ROS.';
+      } else {
+        fb.textContent = `Step ${chosenOrder} placed (${matched.label}). Now select Step ${phagoNextExpected}.`;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 3 ACTIVE UPGRADE 1B: PHAGOLYSOSOME & ROS MECHANISM CHECK
+    // -------------------------------------------------------------------------
+    const phagoMechPrompts = [
+      {
+        q: '1. Rac Regulation: What role does Rac play on the phagolysosome membrane?',
+        opts: [
+          'Rac induces assembly of a functional NADPH oxidase in the phagolysosome membrane, leading to generation of O₂⁻',
+          'Rac blocks lysosomes from fusing with primary and secondary granules',
+          'Rac degrades extracellular chromatin during NET release',
+          'Rac binds iron inside secondary (specific) granules'
+        ],
+        ans: 0,
+        fb: 'Correct! Rac induces assembly of a functional NADPH oxidase in the phagolysosome membrane, leading to generation of superoxide anion (O₂⁻).'
+      },
+      {
+        q: '2. NADPH Oxidase & Respiratory Burst: What happens during the neutrophil respiratory burst?',
+        opts: [
+          'Increased consumption of O₂ by neutrophils via NADPH oxidase to generate superoxide anion (O₂⁻) and downstream ROS',
+          'Decreased consumption of O₂ so anaerobic bacteria cannot replicate in the phagosome',
+          'Secretion of histamine and proteases from basic-staining granules',
+          'Continual ingestion of extracellular fluid via macropinocytosis'
+        ],
+        ans: 0,
+        fb: 'Correct! The respiratory burst is the increased consumption of O₂ by neutrophils, where NADPH oxidase uses O₂ to generate O₂⁻ and other reactive oxygen species (ROS).'
+      },
+      {
+        q: '3. Granule Protease Release: How are granule proteases released from the granule matrix inside the phagolysosome?',
+        opts: [
+          'Acidification as a result of ion influx releases granule proteases from the granule matrix',
+          'Binding of PAMPs to DAMPs dissolves the phagolysosome membrane',
+          'Type I interferons cleave lactoferrin into active proteases',
+          'Eosin dye shifts the cytoplasmic pH to basic levels'
+        ],
+        ans: 0,
+        fb: 'Correct! Acidification as a result of ion influx releases granule proteases from the granule matrix.'
+      },
+      {
+        q: '4. The 5 ROS: Which set lists all five reactive oxygen species (ROS) generated in neutrophilic phagolysosomes?',
+        opts: [
+          'Superoxide anion (O₂⁻), hydrogen peroxide (H₂O₂), hydroxylic radical (OH•), hypochlorite (OCl⁻), and hypobromite (OBr⁻)',
+          'Superoxide anion (O₂⁻), lactoferrin, elastase, myeloperoxidase, and histamine',
+          'Hydrogen peroxide (H₂O₂), nitric oxide, complement, chromatin, and gelatinase',
+          'Hypochlorite (OCl⁻), hypobromite (OBr⁻), type I interferon, PRRs, and DAMPs'
+        ],
+        ans: 0,
+        fb: 'Correct! Neutrophilic phagolysosomes generate superoxide anion (O₂⁻), hydrogen peroxide (H₂O₂), hydroxylic radical (OH•), hypochlorite (OCl⁻), and hypobromite (OBr⁻).'
+      }
+    ];
+
+    let phagoMechIdx = 0;
+
+    function renderPhagoMechCheck() {
+      const item = phagoMechPrompts[phagoMechIdx];
+      document.getElementById('phago-mech-progress').textContent = `${phagoMechIdx + 1} / ${phagoMechPrompts.length}`;
+      document.getElementById('phago-mech-q').textContent = item.q;
+      document.getElementById('phago-mech-fb').textContent = 'Select an answer above.';
+      document.getElementById('phago-mech-fb').className = 'text-xs font-semibold text-slate-500';
+
+      document.getElementById('phago-mech-opts').innerHTML = item.opts.map((opt, i) => `
+        <button onclick="answerPhagoMech(${i})" id="pmech-opt-${i}"
+          class="pmech-btn text-left p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-500 text-xs font-semibold text-slate-800 transition leading-relaxed">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerPhagoMech(selectedIdx) {
+      const item = phagoMechPrompts[phagoMechIdx];
+      const fb = document.getElementById('phago-mech-fb');
+
+      if (selectedIdx === item.ans) {
+        document.querySelectorAll('.pmech-btn').forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === item.ans) {
+            btn.classList.remove('border-slate-200', 'bg-white');
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+        fb.className = 'text-xs font-semibold text-emerald-700 leading-relaxed';
+        const nextAction = phagoMechIdx < phagoMechPrompts.length - 1
+          ? `<button onclick="phagoMechIdx++;renderPhagoMechCheck();" class="mt-2 inline-block px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Next Prompt →</button>`
+          : `<button onclick="phagoMechIdx=0;renderPhagoMechCheck();" class="mt-2 inline-block px-3 py-1.5 rounded-lg bg-teal-700 text-white font-bold">Restart Checkpoint</button>`;
+        fb.innerHTML = `<div>${item.fb}</div>${nextAction}`;
+      } else {
+        const wrongBtn = document.getElementById(`pmech-opt-${selectedIdx}`);
+        wrongBtn.classList.remove('border-slate-200', 'bg-white');
+        wrongBtn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+        fb.className = 'text-xs font-semibold text-rose-600';
+        fb.textContent = 'Not quite — review Step 3 and Step 4 in Simulator 1 above and try again.';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // MODULE 3 ACTIVE UPGRADE 2: NETs DECISION PROMPT
+    // -------------------------------------------------------------------------
+    const netsDecisionSteps = [
+      {
+        q: 'Decision 1 (Deployment Condition): Under which condition do neutrophils undergo lysis to release chromatin, ROS, and antimicrobial peptides as NETs?',
+        opts: [
+          'When pathogens are too abundant or too big to be phagocytosed',
+          'When pathogens must be carried to secondary lymphoid organs to activate T cells',
+          'When parasites are coated with antibodies and require acidic eosin granules',
+          'When the innate immune system needs to generate long-term immunological memory'
+        ],
+        ans: 0,
+        fb: 'Correct! NETs allow neutrophils to trap and eliminate pathogens when they are too abundant or too big to be phagocytosed.'
+      },
+      {
+        q: 'Decision 2 (Biological Trade-Off): What is the primary negative consequence of NETs or overactivation of neutrophils?',
+        opts: [
+          'Tissue damage',
+          'Loss of circulating platelets and erythrocytes',
+          'Inhibition of macropinocytosis in dendritic cells',
+          'Conversion of monocytes into basophils'
+        ],
+        ans: 0,
+        fb: 'Correct! While NETs trap and eliminate extracellular pathogens, NETs (or overactivation of neutrophils) can lead to tissue damage.'
+      }
+    ];
+
+    let netsDecisionIdx = 0;
+
+    function renderNetsDecision() {
+      const item = netsDecisionSteps[netsDecisionIdx];
+      document.getElementById('nets-decision-step').textContent = `Decision ${netsDecisionIdx + 1} / ${netsDecisionSteps.length}`;
+      document.getElementById('nets-decision-q').textContent = item.q;
+      document.getElementById('nets-decision-fb').textContent = 'Choose the best answer above.';
+      document.getElementById('nets-decision-fb').className = 'text-xs font-semibold text-slate-500';
+
+      document.getElementById('nets-decision-opts').innerHTML = item.opts.map((opt, i) => `
+        <button onclick="answerNetsDecision(${i})" id="nets-opt-${i}"
+          class="nets-dec-btn text-left p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-500 text-xs font-semibold text-slate-800 transition leading-relaxed">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerNetsDecision(selectedIdx) {
+      const item = netsDecisionSteps[netsDecisionIdx];
+      const fb = document.getElementById('nets-decision-fb');
+
+      if (selectedIdx === item.ans) {
+        document.querySelectorAll('.nets-dec-btn').forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === item.ans) {
+            btn.classList.remove('border-slate-200', 'bg-white');
+            btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+        fb.className = 'text-xs font-semibold text-emerald-700 leading-relaxed';
+        const nextBtn = netsDecisionIdx < netsDecisionSteps.length - 1
+          ? `<button onclick="netsDecisionIdx++;renderNetsDecision();" class="mt-2 inline-block px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Next: Identify Trade-Off →</button>`
+          : `<button onclick="netsDecisionIdx=0;renderNetsDecision();" class="mt-2 inline-block px-3 py-1.5 rounded-lg bg-indigo-700 text-white font-bold">Reset Decision Prompt</button>`;
+        fb.innerHTML = `<div>${item.fb}</div>${nextBtn}`;
+      } else {
+        const wrongBtn = document.getElementById(`nets-opt-${selectedIdx}`);
+        wrongBtn.classList.remove('border-slate-200', 'bg-white');
+        wrongBtn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+        fb.className = 'text-xs font-semibold text-rose-600';
+        fb.textContent = 'Not quite — toggle through the 3 NETs states above and try again.';
+      }
+    }
     // -------------------------------------------------------------------------
     // MODULE 4: PRACTICE & QUIZ
     // -------------------------------------------------------------------------
@@ -1958,6 +2283,9 @@
       selectCell('macrophage');
       setPhagoStep(0);
       setNetState(0);
+      resetPhagoOrder();
+      renderPhagoMechCheck();
+      renderNetsDecision();
       loadMatchRound(0);
       renderQuizQuestion();
       resetGranuleSorter();
