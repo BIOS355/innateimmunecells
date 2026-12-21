@@ -139,7 +139,7 @@
               <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200/80 space-y-1">
                 <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-sky-800">Adaptive Immunity</span>
                 <p class="text-xs text-slate-700 leading-relaxed">
-                  <strong>Specific recognition:</strong> Distinguishes unique, individual <strong>antigens</strong> using clonally distributed B- and T-cell receptors.
+                  <strong>Specific recognition:</strong> Distinguishes unique, individual <strong>antigens</strong> using B-cell receptors (antibodies) and T-cell receptors.
                 </p>
               </div>
             </div>
@@ -685,7 +685,7 @@
           Quick Match Challenge
         </button>
         <button onclick="switchPracticeMode('quiz')" id="pmode-quiz" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">
-          Lecture Concept Quiz (12 Questions)
+          Quiz (10 Questions)
         </button>
       </div>
 
@@ -1091,16 +1091,16 @@
               <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500">Core Functions</h5>
                 <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-4">
-                  <li>Phagocytosis and activation of bactericidal mechanisms</li>
-                  <li>Antigen presentation and cytokine production</li>
+                  <li><strong>Phagocytosis</strong> and activation of bactericidal mechanisms</li>
+                  <li><strong>Antigen presentation</strong> and cytokine production</li>
                   <li>Tissue macrophages are also important in removal of debris and dead cells</li>
                 </ul>
               </div>
               <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200 space-y-2">
                 <h5 class="text-xs font-bold uppercase tracking-wider text-teal-800">Two Origins of Macrophages</h5>
                 <ol class="text-sm text-slate-700 space-y-1.5 list-decimal pl-4">
-                  <li>Originate during <strong>embryonic development</strong> and then self-renew in tissues</li>
                   <li>Differentiate from <strong>circulating monocytes</strong></li>
+                  <li>Originate during embryonic development and then self-renew in tissues</li>
                 </ol>
               </div>
             </div>
@@ -1128,8 +1128,8 @@
             </div>
             <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
               <li>Characterized by a <strong>polylobate nucleus</strong> (AKA polymorphonuclear neutrophilic leukocytes – <strong>PMNs</strong>).</li>
-              <li><strong>Most abundant cells</strong> of the immune system; stained by a dye with <strong>neutral pH</strong>.</li>
-              <li>Highly specialized phagocytic cells that engulf and kill the microbes to which they bind (phagocytosis and activation of bactericidal mechanisms).</li>
+              <li><strong>Most abundant cells</strong> of the immune system.</li>
+              <li>Highly specialized <strong>phagocytic cells</strong> that engulf and kill the microbes to which they bind (phagocytosis and activation of bactericidal mechanisms).</li>
             </ul>
             <!-- Interactive 3-Granule Tabs -->
             <div class="pt-2 space-y-3">
@@ -1152,7 +1152,7 @@
         badge: '1–4% Blood',
         categories: ['granulocyte'],
         accent: 'rose',
-        summary: 'Acidic pH (eosin) dye; killing of antibody-coated parasites and allergic reactions.',
+        summary: 'Killing of antibody-coated parasites, involved in allergic reactions.',
         renderDetail: () => `
           <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -1163,10 +1163,8 @@
               <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold border border-rose-200">1–4% of circulating WBCs</span>
             </div>
             <ul class="text-sm text-slate-700 space-y-2.5 list-disc pl-5">
-              <li>Stained by a dye with <strong>acidic pH (eosin)</strong>.</li>
-              <li>Far less abundant than neutrophils; roles are unclear and being studied right now.</li>
-              <li>Primary listed function: <strong>Killing of antibody-coated parasites</strong>.</li>
-              <li>Seem important in fighting <strong>parasites, helminths, and in allergic reactions</strong>.</li>
+              <li>Far less abundant than neutrophils</li>
+              <li>Important in fighting <strong>parasites, helminths</strong>, and also playing a role in <strong>allergic reactions</strong>.</li>
             </ul>
           </div>
         `
@@ -1177,7 +1175,7 @@
         badge: '0.5–1.0% Blood',
         categories: ['granulocyte'],
         accent: 'purple',
-        summary: 'Basic pH dye; histamine-rich granules; allergic responses & anti-parasitic immunity.',
+        summary: 'Histamine-rich granules; allergic responses & anti-parasitic immunity.',
         renderDetail: () => `
           <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -1188,10 +1186,9 @@
               <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-bold border border-purple-200">0.5–1.0% of circulating WBCs</span>
             </div>
             <ul class="text-sm text-slate-700 space-y-2.5 list-disc pl-5">
-              <li>Stained by a dye with <strong>basic pH</strong>.</li>
-              <li>Far less abundant than neutrophils; roles are unclear and being studied right now.</li>
-              <li>Functions: <strong>Promotion of allergic responses</strong> and <strong>augmentation of anti-parasitic immunity</strong>.</li>
-              <li>Seem involved in allergic responses as <strong>histamine</strong> is one of the main components of their granules.</li>
+              <li>Far less abundant than neutrophils.</li>
+              <li>Involved in <strong>allergies</strong> and <strong>anti-parasitic immunity</strong>.</li>
+              <li><strong>Histamine</strong> is one of the main components of their granules.</li>
             </ul>
           </div>
         `
@@ -1202,7 +1199,7 @@
         badge: 'Tissue-Resident',
         categories: ['tissue'],
         accent: 'indigo',
-        summary: 'Migrate as immature cells into tissues; granules rich in histamine and proteases.',
+        summary: 'Migrate to non-lymphoid tissues; granules rich in histamine and proteases.',
         renderDetail: () => `
           <div class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
@@ -1213,10 +1210,10 @@
               <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold border border-indigo-200">Mostly in Tissues</span>
             </div>
             <ul class="text-sm text-slate-700 space-y-2.5 list-disc pl-5">
-              <li>Develop in the <strong>bone marrow</strong>, but migrate as <strong>immature cells into tissues</strong>.</li>
+              <li>Develop in the <strong>bone marrow</strong> and migrate to <strong>non-lymphoid tissues</strong>.</li>
               <li><strong>Mostly found in tissues rather than blood</strong>.</li>
-              <li>Granules are rich in <strong>histamine and proteases</strong> (release of granules containing histamine and active agents).</li>
-              <li>Play a role in <strong>allergic responses</strong>.</li>
+              <li>Granules are rich in <strong>histamine and proteases</strong>.</li>
+              <li>Play a major role in <strong>allergic responses</strong>.</li>
             </ul>
           </div>
         `
@@ -1238,10 +1235,10 @@
               <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">Ralph Steinman • 1970s (Nobel 2011)</span>
             </div>
             <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
-              <li>Contain several related lineages; named for membranous processes like <strong>dendrites in neurons</strong>.</li>
-              <li>Major role seems <strong>not to eliminate pathogens, but to elicit immune response</strong>.</li>
-              <li>Continually ingest extracellular fluid (<strong>macropinocytosis</strong>); perform antigen uptake in peripheral sites, antigen presentation, and cytokine production.</li>
-              <li>Identified for their role in <strong>activating T cells</strong>; now known also to activate and modulate <strong>innate immune cells and non-immune cells</strong>.</li>
+              <li>Named for membranous processes that resembles dendrites in neurons.</li>
+              <li>Major role is <strong>not to eliminate pathogens, but to elicit immune response</strong>.</li>
+              <li>Continually ingest extracellular fluid (<strong>macropinocytosis</strong>); perform antigen uptake in peripheral sites, <strong>antigen presentation</strong>, and cytokine production.</li>
+              <li>Identified for their role in <strong>activating T cells</strong>.</li>
               <li>Both cDCs and pDCs <strong>originate from the bone marrow</strong> and <strong>reach secondary lymphoid organs and tissues via blood vessels</strong>.</li>
             </ul>
             <!-- Interactive cDC vs pDC Toggle -->
@@ -1460,9 +1457,9 @@
         title: 'Step 4: Respiratory Burst & ROS Killing',
         badge: 'NADPH Oxidase & Reactive Oxygen Species',
         bullets: [
-          '<strong>Respiratory burst:</strong> activated neutrophils rapidly consume oxygen (O₂) via <strong>NADPH oxidase</strong> on the phagolysosome membrane to generate <strong>superoxide anion (O₂⁻)</strong>.',
-          '<strong>Why ROS are important:</strong> Reactive oxygen species (ROS) are potent antimicrobial oxidants that damage microbial membranes, proteins, and DNA, enabling phagocytes to rapidly destroy engulfed pathogens inside the phagolysosome.',
-          '<strong>Key ROS in neutrophilic phagolysosomes:</strong> <strong>superoxide anion (O₂⁻)</strong>, <strong>hydrogen peroxide (H₂O₂)</strong>, <strong>hydroxylic radical (OH•)</strong>, <strong>hypochlorite (OCl⁻)</strong>, and <strong>hypobromite (OBr⁻)</strong>.'
+          '<strong>Respiratory burst:</strong> activated neutrophils rapidly consume oxygen (O₂) via <strong>NADPH oxidase</strong> on the phagolysosome membrane to generate <strong>reactive oxygen species (ROS)</strong>.',
+          '<strong>Why ROS are important:</strong> ROS damage microbial membranes, proteins, and DNA, facilitating the elimination of phagocytosed microorganisms inside the phagolysosome.',
+          'Key ROS in neutrophilic phagolysosomes:superoxide anion (O₂⁻), hydrogen peroxide (H₂O₂), hydroxylic radical (OH•), hypochlorite (OCl⁻), and hypobromite (OBr⁻).'
         ],
         svg: `
           <svg viewBox="0 0 420 260" class="w-full h-auto">
@@ -1685,34 +1682,23 @@
       {
         q: '1. NADPH Oxidase & Respiratory Burst: What happens during the neutrophil respiratory burst?',
         opts: [
-          'Increased consumption of O₂ by neutrophils via NADPH oxidase to generate superoxide anion (O₂⁻) and downstream ROS',
           'Decreased consumption of O₂ so anaerobic bacteria cannot replicate in the phagosome',
-          'Secretion of histamine and proteases from basic-staining granules',
+          'Secretion of histamine and proteases from granules',
+          'Increased consumption of O₂ by neutrophils via NADPH oxidase to generate superoxide anion (O₂⁻) and other reactive oxygen species',
           'Continual ingestion of extracellular fluid via macropinocytosis'
         ],
-        ans: 0,
+        ans: 2,
         fb: 'Correct! The respiratory burst is the increased consumption of O₂ by neutrophils, where NADPH oxidase uses O₂ to generate O₂⁻ and other reactive oxygen species (ROS).'
       },
       {
-        q: '2. Granule Protease Release: How are granule proteases released from the granule matrix inside the phagolysosome?',
+        q: '2. The 5 ROS: Which set lists all five reactive oxygen species (ROS) generated in neutrophilic phagolysosomes?',
         opts: [
-          'Acidification as a result of ion influx releases granule proteases from the granule matrix',
-          'Binding of PAMPs to DAMPs dissolves the phagolysosome membrane',
-          'Type I interferons cleave lactoferrin into active proteases',
-          'Eosin dye shifts the cytoplasmic pH to basic levels'
-        ],
-        ans: 0,
-        fb: 'Correct! Acidification as a result of ion influx releases granule proteases from the granule matrix.'
-      },
-      {
-        q: '3. The 5 ROS: Which set lists all five reactive oxygen species (ROS) generated in neutrophilic phagolysosomes?',
-        opts: [
-          'Superoxide anion (O₂⁻), hydrogen peroxide (H₂O₂), hydroxylic radical (OH•), hypochlorite (OCl⁻), and hypobromite (OBr⁻)',
           'Superoxide anion (O₂⁻), lactoferrin, elastase, myeloperoxidase, and histamine',
+          'Superoxide anion (O₂⁻), hydrogen peroxide (H₂O₂), hydroxylic radical (OH•), hypochlorite (OCl⁻), and hypobromite (OBr⁻)',
           'Hydrogen peroxide (H₂O₂), nitric oxide, complement, chromatin, and gelatinase',
           'Hypochlorite (OCl⁻), hypobromite (OBr⁻), type I interferon, PRRs, and DAMPs'
         ],
-        ans: 0,
+        ans: 1,
         fb: 'Correct! Neutrophilic phagolysosomes generate superoxide anion (O₂⁻), hydrogen peroxide (H₂O₂), hydroxylic radical (OH•), hypochlorite (OCl⁻), and hypobromite (OBr⁻).'
       }
     ];
@@ -1769,23 +1755,23 @@
       {
         q: 'Decision 1 (Deployment Condition): Under which condition do neutrophils undergo lysis to release chromatin, ROS, and antimicrobial peptides as NETs?',
         opts: [
-          'When pathogens are too abundant or too big to be phagocytosed',
           'When pathogens must be carried to secondary lymphoid organs to activate T cells',
-          'When parasites are coated with antibodies and require acidic eosin granules',
+          'When pathogens are too abundant or too big to be phagocytosed',
+          'When parasites are coated with antibodies and require the release of primary granules',
           'When the innate immune system needs to generate long-term immunological memory'
         ],
-        ans: 0,
+        ans: 1,
         fb: 'Correct! NETs allow neutrophils to trap and eliminate pathogens when they are too abundant or too big to be phagocytosed.'
       },
       {
         q: 'Decision 2 (Biological Trade-Off): What is the primary negative consequence of NETs or overactivation of neutrophils?',
         opts: [
-          'Tissue damage',
           'Loss of circulating platelets and erythrocytes',
           'Inhibition of macropinocytosis in dendritic cells',
-          'Conversion of monocytes into basophils'
+          'Conversion of monocytes into basophils',
+          'Tissue damage'
         ],
-        ans: 0,
+        ans: 3,
         fb: 'Correct! While NETs trap and eliminate extracellular pathogens, NETs (or overactivation of neutrophils) can lead to tissue damage.'
       }
     ];
@@ -1977,7 +1963,7 @@
       }
     }
 
-    // 12-Question Lecture Concept Quiz (Strictly from PDF)
+    // 12-Question Quiz
     const allQuizQuestions = [
       {
         q: 'Which of the following is NOT one of the 4 main characteristics of the innate immune system?',
@@ -1991,12 +1977,6 @@
         explanation: 'The innate immune system CANNOT generate memory. Its 4 main characteristics are: general recognition, first to respond, cannot generate memory, and not acquired over time.'
       },
       {
-        q: 'Who was the first to describe phagocytosis by immune cells and was convinced of the central role of phagocytic cells (macrophages) in immunology?',
-        options: ['Paul Ehrlich', 'Elie Metchnikoff', 'Ralph Steinman', 'Kaufmann'],
-        answer: 1,
-        explanation: 'Elie Metchnikoff (1845–1916) first described phagocytosis and championed cellular immunity (macrophages), whereas Paul Ehrlich focused on antibodies and the complement system.'
-      },
-      {
         q: 'During phagocytosis, what is the internalized vesicle called before it fuses with a lysosome?',
         options: ['Phagolysosome', 'Phagosome', 'Granulocyte', 'Macropinosome'],
         answer: 1,
@@ -2006,7 +1986,7 @@
         q: 'What are the two different origins of tissue macrophages?',
         options: [
           'Bone marrow granulocytes and lymphoid progenitors',
-          'Embryonic development (self-renewing in tissues) and differentiation from circulating monocytes',
+          'Differentiation from circulating monocytes and embryonic development (self-renewing in tissues)',
           'Circulating neutrophils and immature dendritic cells',
           'Lymphoid tissues and megakaryocyte progenitors'
         ],
@@ -2067,23 +2047,12 @@
         q: 'Which statement accurately describes mast cells?',
         options: [
           'They are the most abundant white blood cells in the bloodstream',
-          'They develop in bone marrow, migrate as immature cells into tissues, and have granules rich in histamine and proteases',
-          'They are stained by neutral pH dyes and have a polylobate nucleus',
+          'They have granules rich in histamine and proteases',
+          'They are have a polylobate nucleus and release NETs',
           'They are the primary producers of type I interferons'
         ],
         answer: 1,
         explanation: 'Mast cells develop in bone marrow, migrate as immature cells into tissues (mostly found in tissues rather than blood), and have granules rich in histamine and proteases.'
-      },
-      {
-        q: 'Who discovered dendritic cells in the 1970s (Nobel Prize 2011), and what process do dendritic cells use to continually ingest extracellular fluid?',
-        options: [
-          'Elie Metchnikoff; respiratory burst',
-          'Paul Ehrlich; phagocytosis',
-          'Ralph Steinman; macropinocytosis',
-          'Ralph Steinman; degranulation'
-        ],
-        answer: 2,
-        explanation: 'Dendritic cells were discovered in the 1970s by Ralph Steinman (Nobel 2011) and continually ingest extracellular fluid via macropinocytosis.'
       },
       {
         q: 'How do plasmacytoid dendritic cells (pDCs) differ from conventional dendritic cells (cDCs)?',
