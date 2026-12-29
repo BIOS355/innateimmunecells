@@ -43,49 +43,45 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
 
-  <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
-        <!-- Brand / Title -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-slate-900 text-teal-400 flex items-center justify-center shadow-sm shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="10" cy="10" r="2.2" fill="currentColor" />
-              <circle cx="15" cy="13.5" r="1.8" fill="currentColor" />
-              <circle cx="11.5" cy="15.5" r="1.4" fill="currentColor" />
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
-              Innate Immunity: Cells
-            </h1>
-          </div>
-        </div>
-
-        <!-- 4-Module Navigation Tabs -->
-        <nav class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-1 md:pb-0" aria-label="Study Modules">
-          <button onclick="switchModule('foundations')" id="nav-foundations"
-            class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white shadow-sm">
-            1. Key Characteristics &amp; Lineage
-          </button>
-          <button onclick="switchModule('atlas')" id="nav-atlas"
-            class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
-            2. Innate Immune Cells
-          </button>
-          <button onclick="switchModule('mechanisms')" id="nav-mechanisms"
-            class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
-            3. Killing Mechanisms
-          </button>
-          <button onclick="switchModule('practice')" id="nav-practice"
-            class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
-            4. Practice &amp; Quiz
-          </button>
-        </nav>
+  <!-- Full-Width Dark Hero Header (Matches prr.txt) -->
+  <header class="bg-gradient-to-br from-slate-900 to-slate-800 text-white px-5 pt-6 pb-5 border-b-[3px] border-teal-600">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          Innate Immunity: Cells
+        </h1>
+        <p class="text-sm text-slate-300 mt-1">
+          Interactive breakdown of innate immune cells, hematopoietic lineage, and killing mechanisms
+        </p>
       </div>
     </div>
   </header>
+
+  <!-- Separate Sticky Tab Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm" aria-label="Study Modules">
+    <div class="max-w-7xl mx-auto px-3 py-2 flex items-center gap-1.5 overflow-x-auto thin-scroll">
+      <button onclick="switchModule('foundations')" id="nav-foundations"
+        class="nav-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white shadow-sm">
+        <span class="nav-num inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold bg-teal-600 text-white">1</span>
+        Key Characteristics &amp; Lineage
+      </button>
+      <button onclick="switchModule('atlas')" id="nav-atlas"
+        class="nav-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+        <span class="nav-num inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold bg-slate-200 text-slate-800">2</span>
+        Innate Immune Cells
+      </button>
+      <button onclick="switchModule('mechanisms')" id="nav-mechanisms"
+        class="nav-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+        <span class="nav-num inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold bg-slate-200 text-slate-800">3</span>
+        Killing Mechanisms
+      </button>
+      <button onclick="switchModule('practice')" id="nav-practice"
+        class="nav-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+        <span class="nav-num inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold bg-slate-200 text-slate-800">4</span>
+        Practice &amp; Quiz
+      </button>
+    </div>
+  </nav>
 
   <!-- Main Content Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -95,15 +91,12 @@
     <!-- ===================================================================== -->
     <section id="module-foundations" class="module-section space-y-10">
       <!-- Intro Banner -->
-      <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 sm:p-8 text-white shadow-md">
-        <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold tracking-wide uppercase mb-3">
-          Module 1 • Key Characteristics &amp; Lineage
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Innate Immune Cells</h2>
-        <p class="mt-2 text-slate-300 text-sm sm:text-base max-w-3xl">
-          Explore the defining characteristics of the innate immune system and the lymphoid vs myeloid lineage
-        </p>
-      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-slate-900">Innate Immune Cells: Foundations &amp; Lineage</h2>
+  <p class="mt-1 text-sm text-slate-600">
+    Explore the defining characteristics of the innate immune system and the lymphoid vs. myeloid lineage.
+  </p>
+</div>
 
       <!-- Section A: Main Characteristics vs Adaptive Immunity -->
       <div class="space-y-4">
@@ -397,15 +390,12 @@
     <!-- ===================================================================== -->
     <section id="module-atlas" class="module-section hidden space-y-10">
       <!-- Intro Banner -->
-      <div class="bg-gradient-to-r from-teal-700 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-md">
-        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-teal-100 text-xs font-semibold tracking-wide uppercase mb-3">
-          Module 2 • Innate Immune Cells
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Innate Immune Cells, Abundance &amp; Staining</h2>
-        <p class="mt-2 text-teal-100 text-sm sm:text-base max-w-3xl">
-          Review innate immune cells, their location, origin, and functions
-        </p>
-      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-slate-900">Innate Immune Cells, Abundance &amp; Staining</h2>
+  <p class="mt-1 text-sm text-slate-600">
+    Review innate immune cells, their location, origin, and functions.
+  </p>
+</div>
 
       <!-- Top Lab Row: Abundance Bar Chart + Active Neutrophil Granule Sorter -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -535,15 +525,12 @@
     <!-- ===================================================================== -->
     <section id="module-mechanisms" class="module-section hidden space-y-10">
       <!-- Intro Banner -->
-      <div class="bg-gradient-to-r from-indigo-900 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-md">
-        <span class="inline-block px-3 py-1 rounded-full bg-indigo-400/20 text-indigo-200 text-xs font-semibold tracking-wide uppercase mb-3">
-          Module 3 • Killing Mechanisms
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Phagocytosis, Respiratory Burst &amp; NETs</h2>
-        <p class="mt-2 text-indigo-100 text-sm sm:text-base max-w-3xl">
-          Step through how phagocytes internalize and destroy microbes using phagolysosomes and reactive oxygen species (ROS), and explore how neutrophils deploy Neutrophil Extracellular Traps (NETs).
-        </p>
-      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+  <h2 class="text-lg font-bold text-slate-900">Phagocytosis, Respiratory Burst &amp; NETs</h2>
+  <p class="mt-1 text-sm text-slate-600">
+    Step through how phagocytes internalize and destroy microbes using phagolysosomes and reactive oxygen species (ROS), and explore how neutrophils deploy Neutrophil Extracellular Traps (NETs).
+  </p>
+</div>
 
       <!-- Simulator 1: Phagocytosis & Neutrophil Respiratory Burst -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
@@ -790,13 +777,24 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
         btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900');
+        const badge = btn.querySelector('.nav-num');
+        if (badge) {
+          badge.classList.remove('bg-teal-600', 'text-white');
+          badge.classList.add('bg-slate-200', 'text-slate-800');
+        }
       });
+
       const activeBtn = document.getElementById(`nav-${moduleId}`);
       activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
       activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-slate-900');
+      const activeBadge = activeBtn.querySelector('.nav-num');
+      if (activeBadge) {
+        activeBadge.classList.add('bg-teal-600', 'text-white');
+        activeBadge.classList.remove('bg-slate-200', 'text-slate-800');
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     // -------------------------------------------------------------------------
     // MODULE 1: CHARACTERISTICS
     // -------------------------------------------------------------------------
